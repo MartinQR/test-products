@@ -1,12 +1,16 @@
 import Product from '~/models/Product';
 import dbConnect from '~/lib/db';
 import Link from 'next/link';
+import {useState} from "react"
+import { ProductNew } from '~/types.tsx/type';
 
 export default async function ProductsPage({
   searchParams,
 }: {
   searchParams: Promise<{ q?: string; cat?: string }>;
 }) {
+
+const[newProduct,setNewProduct]= useState<ProductNew>()
 
   const { q, cat } = await searchParams;
   
@@ -28,6 +32,21 @@ export default async function ProductsPage({
   
   const categories = ['medicamentos', 'suplementos', 'cuidado-personal', 'dispositivos-medicos'];
 
+  function handleSubmit(data:ProductNew){
+
+  }
+
+  function changeValue(field:string,value:any){
+    console.log("Field",field,"Value",value)
+    if(field == "price"){
+         setNewProduct({...newProduct,[field]:parseInt(value)})
+    }else{
+        setNewProduct({...newProduct,[field]:value})
+    }
+
+
+  }
+  
   return (
     <main className="min-h-screen bg-gray-50 p-8">
       <div className="max-w-7xl mx-auto mb-12">
@@ -60,7 +79,6 @@ export default async function ProductsPage({
               </svg>
             </button>
           </form>
-
           {/* Categorías */}
           <div className="flex flex-wrap justify-center gap-3">
             {categories?.map((category) => (
@@ -88,6 +106,27 @@ export default async function ProductsPage({
           </div>
         </div>
       </div>
+
+
+<form onSubmit={handleSubmit}>
+            <label>Name</label>
+            <input type="text" value={newProduct?.name} onChange={(e)=>{changeValue("name",e.target.value.toString())}}></input>
+            <input type="text" value={newProduct?.variant} onChange={(e)=>{changeValue("variant",e.target.value.toString())}}></input>
+            <input type="number" value={newProduct?.price} onChange={(e)=>{changeValue("price",e.target.value)}}></input>
+</form> 
+
+
+      {/* <div>
+         <Input value={newProduct?.name} onChange={(e)=>{setNewProduct({...newProduct,name:e.target.value.toSrtring()})}}>
+
+        {/* {/* </Input> */}
+        {/* <Input value={productNew?.variant} onChange={(e)=>{setNewProduct({...newProduct,variant:e.target.variant})}}>
+        </Input>
+        
+        <Input value={productNew?.name} onChange={(e)=>{setNewProduct({...newProduct,name:e.target.value})}}>
+        </Input> */} */}
+
+      {/* </div> */} */}
 
       {/* GRID DE PRODUCTOSs */}
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
